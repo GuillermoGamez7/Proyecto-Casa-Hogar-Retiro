@@ -60,3 +60,51 @@ UNLOCK TABLES;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
 -- Dump completed on 2026-11-28 21:25:56
+CREATE DATABASE IF NOT EXISTS centro_asistencial
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE centro_asistencial;
+
+-- 1. Tabla de residentes (datos personales y contacto de emergencia)
+CREATE TABLE residentes (
+    id_residente INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    tipo_documento ENUM('CC', 'CE', 'PA', 'TI') NOT NULL DEFAULT 'CC',
+    numero_documento VARCHAR(20) NOT NULL UNIQUE,
+    nombres VARCHAR(100) NOT NULL,
+    apellidos VARCHAR(100) NOT NULL,
+    fecha_nacimiento DATE NOT NULL,
+    genero ENUM('M', 'F', 'Otro') NOT NULL,
+    telefono VARCHAR(20) NULL,
+    correo_electronico VARCHAR(120) NULL,
+    direccion_residencia VARCHAR(200) NOT NULL,
+    contacto_emergencia_nombre VARCHAR(120) NOT NULL,
+    contacto_emergencia_telefono VARCHAR(20) NOT NULL,
+    fecha_ingreso DATE NOT NULL,
+    estado ENUM('Activo', 'Inactivo', 'Egresado') NOT NULL DEFAULT 'Activo',
+    creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    actualizado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_residente_nombre (apellidos, nombres)
+) ENGINE=InnoDB;
+
+-- 2. Tabla de historial medico vinculada a residentes
+CREATE TABLE historial_medico (
+    id_historial INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    id_residente INT UNSIGNED NOT NULL,
+    fecha_consulta DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    motivo_consulta VARCHAR(255) NOT NULL,
+    diagnostico TEXT NOT NULL,
+    codigo_cie10 VARCHAR(10) NULL,
+    tratamiento TEXT NOT NULL,
+    medicamentos_recetados TEXT NULL,
+    observaciones TEXT NULL,
+    profesional_salud VARCHAR(120) NOT NULL,
+    proxima_revision DATE NULL,
+    creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_historial_residente
+        FOREIGN KEY (id_residente)
+        REFERENCES residentes (id_residente)
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE,
+    INDEX idx_historial_residente_fecha (id_residente, fecha_consulta)
+) ENGINE=InnoDB;
