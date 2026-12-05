@@ -16,7 +16,7 @@
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 
 --
--- Table structure for table `empleados`
+-- Modulo de gestion de personal `empleados`
 --
 
 DROP TABLE IF EXISTS `empleados`;
@@ -41,12 +41,12 @@ CREATE TABLE `empleados` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Dumping data for table `empleados`
+-- Respaldo de datos de `empleados`
 --
 
 LOCK TABLES `empleados` WRITE;
 /*!40000 ALTER TABLE `empleados` DISABLE KEYS */;
-INSERT INTO `empleados` VALUES (1,'Laura','Martínez','EMP1001','Enfermera','Enfermería','3001112233','laura@example.com','2025-03-10','Mañana','Activo','2026-11-29 02:23:03'),(2,'Carlos','Rodríguez','EMP1002','Cuidador','Atención al residente','3002223344','carlos@example.com','2025-04-15','Tarde','Activo','2026-11-29 02:23:03'),(3,'Marta','Gómez','EMP1003','Auxiliar administrativa','Administración','3003334455','marta@example.com','2025-05-20','Mañana','Activo','2026-11-29 02:23:03');
+INSERT INTO `empleados` VALUES (1,'Laura','Martínez','EMP1001','Enfermera','Enfermería','3001112233','laura@gmail.com','2025-03-10','Mañana','Activo','2026-11-29 02:23:03'),(2,'Carlos','Rodríguez','EMP1002','Cuidador','Atención al residente','3002223344','carlos@example.com','2025-04-15','Tarde','Activo','2026-11-29 02:23:03'),(3,'Marta','Gómez','EMP1003','Auxiliar administrativa','Administración','3003334455','marta@example.com','2025-05-20','Mañana','Activo','2026-11-29 02:23:03');
 /*!40000 ALTER TABLE `empleados` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
